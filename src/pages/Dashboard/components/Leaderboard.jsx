@@ -1,9 +1,11 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Trophy, Flame, ChevronRight } from 'lucide-react';
 import { updateLeaderboardWithUserStats } from '../../../utils/helpers';
 import { leaderboard } from '../../../data/mockData';
 
-export const Leaderboard = ({ userStats, navigateTo }) => {
+export const Leaderboard = ({ userStats }) => {
+  const navigate = useNavigate();
   const updatedLeaderboard = updateLeaderboardWithUserStats(leaderboard, userStats);
 
   const getRankIcon = (rank) => {
@@ -35,7 +37,7 @@ export const Leaderboard = ({ userStats, navigateTo }) => {
             <p className="text-gray-400 text-sm mt-1">Click to view full rankings</p>
           </div>
           <button 
-            onClick={() => navigateTo('fullleaderboard')}
+            onClick={() => navigate('/leaderboard')}
             className="flex items-center space-x-1 text-blue-400 hover:text-blue-300 text-sm"
           >
             <span>View All</span>
@@ -52,7 +54,7 @@ export const Leaderboard = ({ userStats, navigateTo }) => {
                 ? 'bg-blue-500/10 border-blue-500/30' 
                 : 'bg-white/5 border-white/10'
             }`}
-            onClick={() => navigateTo('fullleaderboard')}
+            onClick={() => navigate('/leaderboard')}
           >
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${getRankBgColor(user.rank)}`}>
               {getRankIcon(user.rank)}

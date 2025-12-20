@@ -1,9 +1,11 @@
 // src/pages/Calendar/Calendar.jsx
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../components/common/NavigationHeader';
 import { ChevronLeft, ChevronRight, Check, Trophy, Flame } from 'lucide-react';
 
-export const Calendar = ({ navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const Calendar = ({ showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [currentDate, setCurrentDate] = useState(new Date());
   
   // Mock solved dates - days when problems were solved
@@ -104,9 +106,7 @@ export const Calendar = ({ navigateTo, showNotifications, setShowNotifications, 
       <NavigationHeader 
         title="Problem Calendar" 
         showBackButton 
-        backAction={onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={() => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />

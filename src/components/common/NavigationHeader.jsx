@@ -2,16 +2,30 @@
 import React from 'react';
 import { ArrowLeft, Code, Home, BookOpen, Bell, Settings, Users } from 'lucide-react';
 import { notifications } from '../../data/mockData';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 export const NavigationHeader = ({ 
   title, 
   showBackButton = false, 
   backAction, 
-  currentPage,
-  navigateTo,
   showNotifications,
   setShowNotifications 
 }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
+  const handleBack = () => {
+    if (backAction) {
+      backAction();
+    } else {
+      navigate(-1);
+    }
+  };
+
   return (
     <div className="bg-black/20 backdrop-blur-sm border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6 py-4">
@@ -19,26 +33,26 @@ export const NavigationHeader = ({
           <div className="flex items-center space-x-4">
             {showBackButton && (
               <button
-                onClick={backAction}
+                onClick={handleBack}
                 className="p-2 hover:bg-white/10 rounded-lg transition-colors text-white"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
             )}
-            <div className="flex items-center space-x-3">
+            <Link to="/dashboard" className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
                 <Code className="w-5 h-5 text-white" />
               </div>
               <h1 className="text-2xl font-bold text-white">{title}</h1>
-            </div>
+            </Link>
           </div>
 
           {/* Navigation Menu */}
           <div className="flex items-center space-x-6">
             <button 
-              onClick={() => navigateTo('dashboard')}
+              onClick={() => navigate('/dashboard')}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 ${
-                currentPage === 'dashboard' 
+                isActive('/dashboard') 
                   ? 'bg-blue-600 text-white' 
                   : 'text-gray-300 hover:text-white hover:bg-white/10'
               }`}
@@ -47,9 +61,9 @@ export const NavigationHeader = ({
               <span>Dashboard</span>
             </button>
             <button 
-              onClick={() => navigateTo('problems')}
+              onClick={() => navigate('/problems')}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 ${
-                currentPage === 'problems' 
+                isActive('/problems')
                   ? 'bg-blue-600 text-white' 
                   : 'text-gray-300 hover:text-white hover:bg-white/10'
               }`}
@@ -86,9 +100,9 @@ export const NavigationHeader = ({
             </div>
 
             <button 
-              onClick={() => navigateTo('community')}
+              onClick={() => navigate('/community')}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200 ${
-                currentPage === 'community' 
+                isActive('/community') 
                   ? 'bg-purple-600 text-white' 
                   : 'text-gray-300 hover:text-white hover:bg-white/10'
               }`}

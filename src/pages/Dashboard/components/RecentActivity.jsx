@@ -1,9 +1,17 @@
+// src/pages/Dashboard/components/RecentActivity.jsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Check, Code, Trophy } from 'lucide-react';
 import { recentActivity } from '../../../data/mockData';
 import { getStatusColor } from '../../../utils/helpers';
 
-export const RecentActivity = ({ handleActivityClick }) => {
+export const RecentActivity = () => {
+  const navigate = useNavigate();
+
+  const handleActivityClick = (activity) => {
+     navigate(`/code-history`);
+  };
+
   const getActivityIcon = (status) => {
     switch (status) {
       case 'completed':
@@ -37,7 +45,7 @@ export const RecentActivity = ({ handleActivityClick }) => {
           <div 
             key={i} 
             className="flex items-center space-x-4 p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-all duration-200 cursor-pointer group"
-            onClick={() => handleActivityClick && handleActivityClick(activity)}
+            onClick={() => handleActivityClick(activity)}
           >
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${getActivityBgColor(activity.status)}`}>
               {getActivityIcon(activity.status)}

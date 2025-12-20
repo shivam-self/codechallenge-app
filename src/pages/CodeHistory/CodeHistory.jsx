@@ -1,9 +1,11 @@
 // src/pages/CodeHistory/CodeHistory.jsx
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../components/common/NavigationHeader';
 import { Code, Clock, Check, Play, RotateCcw, ChevronDown } from 'lucide-react';
 
-export const CodeHistory = ({ selectedActivity, navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const CodeHistory = ({ selectedActivity, showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [selectedAttempt, setSelectedAttempt] = useState(0);
   
   // Mock code history for the selected activity
@@ -91,9 +93,7 @@ export const CodeHistory = ({ selectedActivity, navigateTo, showNotifications, s
       <NavigationHeader 
         title={`Code History: ${codeHistory.problem}`}
         showBackButton 
-        backAction={onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={() => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />

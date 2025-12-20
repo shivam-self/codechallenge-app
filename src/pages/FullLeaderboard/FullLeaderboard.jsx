@@ -1,9 +1,11 @@
 // src/pages/FullLeaderboard/FullLeaderboard.jsx
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../components/common/NavigationHeader';
 import { Trophy, Medal, Award, Flame, Search, Filter, ChevronRight } from 'lucide-react';
 
-export const FullLeaderboard = ({ navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const FullLeaderboard = ({ showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterBy, setFilterBy] = useState('overall'); // overall, weekly, monthly
   const [selectedUser, setSelectedUser] = useState(null);
@@ -66,9 +68,7 @@ export const FullLeaderboard = ({ navigateTo, showNotifications, setShowNotifica
       <NavigationHeader 
         title="Global Leaderboard" 
         showBackButton 
-        backAction={onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={() => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />

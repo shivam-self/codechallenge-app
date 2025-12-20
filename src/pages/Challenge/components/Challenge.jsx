@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../../components/common/NavigationHeader';
 import { ChallengeSetup } from './ChallengeSetup';
 import { ChallengeWaiting } from './ChallengeWaiting';
 import { ChallengeActive } from './ChallengeActive';
 import { ChallengeFinished } from './ChallengeFinished';
 
-export const Challenge = ({ navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const Challenge = ({ showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [challengeMode, setChallengeMode] = useState('setup');
   const [selectedTime, setSelectedTime] = useState(15);
   const [inviteCode, setInviteCode] = useState('');
   const [challengeTimer, setChallengeTimer] = useState(0);
   const [opponents, setOpponents] = useState([]);
-
   
   useEffect(() => {
     if (challengeMode === 'setup') {
@@ -20,7 +21,8 @@ export const Challenge = ({ navigateTo, showNotifications, setShowNotifications,
   }, [challengeMode]);
 
   const renderCurrentMode = () => {
-    const props = { selectedTime, setSelectedTime, inviteCode, opponents, challengeTimer, navigateTo };
+    // Pass navigate function to children if they need it
+    const props = { selectedTime, setSelectedTime, inviteCode, opponents, challengeTimer, navigate };
     
     switch (challengeMode) {
       case 'setup':
@@ -54,9 +56,7 @@ export const Challenge = ({ navigateTo, showNotifications, setShowNotifications,
       <NavigationHeader 
         title="Challenge Arena" 
         showBackButton 
-        backAction={onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={() => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />

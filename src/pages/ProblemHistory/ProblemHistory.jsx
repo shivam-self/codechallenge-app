@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../components/common/NavigationHeader';
 import { Check, Clock, Trophy, Code, ChevronRight, Calendar } from 'lucide-react';
 import { getDifficultyColor } from '../../utils/helpers';
 
-export const ProblemHistory = ({ navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const ProblemHistory = ({ showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState('all'); // all, completed, attempted
 
   // Mock solved problems history
@@ -82,9 +84,7 @@ export const ProblemHistory = ({ navigateTo, showNotifications, setShowNotificat
       <NavigationHeader 
         title="Problem History" 
         showBackButton 
-        backAction={onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={() => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />
@@ -164,7 +164,7 @@ export const ProblemHistory = ({ navigateTo, showNotifications, setShowNotificat
             </div>
             
             <button 
-              onClick={() => navigateTo('calendar')}
+              onClick={() => navigate('/calendar')}
               className="flex items-center space-x-2 px-4 py-2 bg-purple-600/20 text-purple-400 rounded-lg hover:bg-purple-600/30 transition-all duration-200"
             >
               <Calendar className="w-4 h-4" />
@@ -231,7 +231,7 @@ export const ProblemHistory = ({ navigateTo, showNotifications, setShowNotificat
               <h3 className="text-white font-medium mb-2">No problems found</h3>
               <p className="text-gray-400 mb-6">Start solving problems to build your history</p>
               <button 
-                onClick={() => navigateTo('problems')}
+                onClick={() => navigate('/problems')}
                 className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all duration-200"
               >
                 Browse Problems

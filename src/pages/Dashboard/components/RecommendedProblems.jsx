@@ -1,10 +1,17 @@
 // src/pages/Dashboard/components/RecommendedProblems.jsx
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { problems } from '../../../data/problems';
 import { getDifficultyColor } from '../../../utils/helpers';
 
-export const RecommendedProblems = ({ handleProblemClick, navigateTo }) => {
+export const RecommendedProblems = () => {
+    const navigate = useNavigate();
+
+    const handleProblemClick = (problem) => {
+        navigate(`/solve/${problem.id}`);
+    };
+
   return (
     <div className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden">
       <div className="p-6 border-b border-white/10">
@@ -39,7 +46,7 @@ export const RecommendedProblems = ({ handleProblemClick, navigateTo }) => {
       </div>
       <div className="p-4 border-t border-white/10">
         <button 
-          onClick={() => navigateTo('problems')}
+          onClick={() => navigate('/problems')}
           className="w-full px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 rounded-lg transition-all duration-200 font-medium"
         >
           View All Problems

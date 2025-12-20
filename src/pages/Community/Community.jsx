@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { NavigationHeader } from '../../components/common/NavigationHeader';
 import { PostList } from './components';
 import { Plus, Filter, Search, TrendingUp, Clock, MessageCircle } from 'lucide-react';
 
-export const Community = ({ navigateTo, showNotifications, setShowNotifications, currentPage, onBack }) => {
+export const Community = ({ showNotifications, setShowNotifications }) => {
+  const navigate = useNavigate();
   const [activeView, setActiveView] = useState('feed'); // feed, create, post
   const [selectedPost, setSelectedPost] = useState(null);
   const [sortBy, setSortBy] = useState('recent'); // recent, popular, trending
@@ -72,9 +74,7 @@ export const Community = ({ navigateTo, showNotifications, setShowNotifications,
       <NavigationHeader 
         title="Community Discussion" 
         showBackButton={activeView !== 'feed'}
-        backAction={activeView !== 'feed' ? handleBackToFeed : onBack}
-        currentPage={currentPage}
-        navigateTo={navigateTo}
+        backAction={activeView !== 'feed' ? handleBackToFeed : () => navigate('/dashboard')}
         showNotifications={showNotifications}
         setShowNotifications={setShowNotifications}
       />
